@@ -1,0 +1,7 @@
+# Distributed training configuration (placeholder)
+ddp:
+  backend: nccl
+  world_size: 1
+  find_unused_parameters: false
+  grad_accum_steps: 1
+  sync_batchnorm: false

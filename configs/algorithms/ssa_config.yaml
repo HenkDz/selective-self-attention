@@ -1,0 +1,52 @@
+# Selective Self-Attention Algorithm Configuration
+# Parameters specific to the SSA paper methodology
+
+algorithm:
+  name: "selective_self_attention"
+  
+  # Temperature scaling parameters
+  temperature:
+    # Token-aware temperature settings
+    token_temp_init: 1.0        # Initial token temperature
+    token_temp_range: [-2.0, 2.0]  # Temperature range for tanh
+    
+    # Position-aware temperature settings
+    position_alpha_init: 0.0    # Initial α parameter
+    position_temp_scale: 1.0    # Scaling factor for log(n)
+    
+  # Attention sparsity control
+  sparsity:
+    target_spikiness: 0.3       # Target attention spikiness (lower = sparser)
+    sparsity_loss_weight: 0.01  # Weight for sparsity regularization
+    
+  # Weight sharing strategy
+  weight_sharing:
+    enabled: true
+    share_across_heads: true    # Share temperature weights across attention heads
+    
+  # Optimization settings specific to SSA
+  optimization:
+    grad_clip_temp: 1.0         # Gradient clipping for temperature parameters
+    temp_lr_scale: 0.1          # Scale learning rate for temperature parameters
+    
+  # Evaluation metrics
+  metrics:
+    compute_spikiness: true     # Compute attention spikiness metrics
+    compute_dilution: true      # Compute attention dilution metrics
+    log_attention_stats: true   # Log attention statistics during training
+
+# Training configuration
+training:
+  amp: false
+  grad_accumulate: 1
+  epochs: 1
+  log_interval: 10
+
+# Legacy algorithm coefficients
+coefficients:
+  ce: 1.0
+  mse: 0.0
+
+# Sampling configuration  
+sampling:
+  seed: 42

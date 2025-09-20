@@ -1,0 +1,6 @@
+# Example model ablation config
+model:
+  input_dim: 8
+  hidden_dims: [16, 16]
+head:
+  out_dim: 5

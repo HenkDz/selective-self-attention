@@ -1,0 +1,5 @@
+# Ablation switches (placeholder)
+ablations:
+  use_entropy_aux: [false, true]
+  optimizer: [adam, sgd]
+  scheduler: [none, cosine, step]

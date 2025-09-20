@@ -1,0 +1,6 @@
+# Minimal requirements; pin versions once paper details are known
+pyyaml>=6.0
+numpy>=1.22
+matplotlib>=3.6
+# torch is optional to allow import without GPU; install when training
+# torch>=2.0,<3.0

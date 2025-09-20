@@ -1,0 +1,7 @@
+# Example dataset configuration 1
+name: dataset1
+path: data/dataset1
+num_classes: 10
+normalize: true
+train_split: train
+val_split: val

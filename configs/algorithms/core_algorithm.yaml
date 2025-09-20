@@ -1,0 +1,12 @@
+# Algorithm-specific configuration (placeholder)
+training:
+  amp: false
+  grad_accumulate: 1
+  epochs: 1
+  log_interval: 10
+algorithm:
+  coefficients:
+    ce: 1.0
+    mse: 0.0
+  sampling:
+    seed: 42

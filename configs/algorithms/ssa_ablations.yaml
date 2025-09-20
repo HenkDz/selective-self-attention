@@ -1,0 +1,80 @@
+# SSA Ablation Study Configurations
+# Different SSA variants to reproduce paper experiments
+
+# Baseline: Standard transformer (no SSA)
+baseline:
+  model:
+    use_ssa: false
+  name: "baseline_transformer"
+
+# SSA with query temperature only
+query_temp_only:
+  model:
+    use_ssa: true
+    ssa_config:
+      use_query_temp: true
+      use_value_temp: false
+      use_position_aware: true
+      weight_sharing: true
+  name: "ssa_query_temp_only"
+
+# SSA with value temperature only  
+value_temp_only:
+  model:
+    use_ssa: true
+    ssa_config:
+      use_query_temp: false
+      use_value_temp: true
+      use_position_aware: false
+      weight_sharing: true
+  name: "ssa_value_temp_only"
+
+# SSA without position-aware temperature
+no_position_temp:
+  model:
+    use_ssa: true
+    ssa_config:
+      use_query_temp: true
+      use_value_temp: true
+      use_position_aware: false
+      weight_sharing: true
+  name: "ssa_no_position_temp"
+
+# SSA without weight sharing
+no_weight_sharing:
+  model:
+    use_ssa: true
+    ssa_config:
+      use_query_temp: true
+      use_value_temp: true
+      use_position_aware: true
+      weight_sharing: false
+  name: "ssa_no_weight_sharing"
+
+# Full SSA (paper configuration)
+full_ssa:
+  model:
+    use_ssa: true
+    ssa_config:
+      use_query_temp: true
+      use_value_temp: true
+      use_position_aware: true
+      weight_sharing: true
+  name: "ssa_full"
+
+# SSA for different model sizes
+ssa_small:
+  model:
+    dim: 384
+    num_layers: 6
+    num_heads: 6
+    use_ssa: true
+  name: "ssa_small"
+
+ssa_large:
+  model:
+    dim: 1024
+    num_layers: 24
+    num_heads: 16
+    use_ssa: true
+  name: "ssa_large"

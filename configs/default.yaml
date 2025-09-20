@@ -1,0 +1,30 @@
+seed: 42
+model:
+  input_dim: 16
+  hidden_dims: [32, 32]
+  activation: relu
+head:
+  in_dim: 32
+  out_dim: 10
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0
+scheduler:
+  name: none
+training:
+  epochs: 1
+  batch_size: 8
+  log_interval: 5
+  amp: false
+  grad_accumulate: 1
+loss:
+  weights:
+    ce: 1.0
+    mse: 0.0
+  reduction: mean
+  aux:
+    l2_weight: 0.0
+    entropy_weight: 0.0
+data:
+  num_samples: 64

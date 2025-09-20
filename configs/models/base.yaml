@@ -1,0 +1,29 @@
+# SSA Transformer Configuration
+# Based on the NeurIPS 2024 paper: "Selective Attention: Enhancing Transformer through Principled Context Control"
+
+model:
+  # Basic transformer architecture
+  vocab_size: 50257  # GPT-2 vocabulary size
+  max_seq_len: 1024
+  dim: 768           # Hidden dimension
+  num_layers: 12     # Number of transformer layers
+  num_heads: 12      # Number of attention heads
+  mlp_ratio: 4.0     # MLP hidden dim = dim * mlp_ratio
+  dropout: 0.1
+  attn_dropout: 0.1
+  
+  # SSA-specific configuration
+  use_ssa: true      # Enable Selective Self-Attention
+  tie_weights: true  # Tie input/output embeddings
+  
+  # SSA temperature scaling settings
+  ssa_config:
+    use_query_temp: true      # Enable query temperature scaling
+    use_value_temp: true      # Enable value temperature scaling
+    use_position_aware: true  # Enable position-aware temperature
+    weight_sharing: true      # Use weight sharing strategy for efficiency
+
+head:
+  # Language modeling head
+  vocab_size: 50257  # Should match model.vocab_size
+  tie_weights: true  # Tie with input embeddings

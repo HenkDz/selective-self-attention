@@ -1,0 +1,10 @@
+# Expected results (placeholder); update when paper numbers are known
+expected:
+  dataset1:
+    metric: accuracy
+    value: 0.90
+    tolerance: 0.05
+  dataset2:
+    metric: accuracy
+    value: 0.85
+    tolerance: 0.05
